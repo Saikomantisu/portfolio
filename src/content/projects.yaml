@@ -1,3 +1,10 @@
+- id: eris-ui
+  description: Accessible Astro components powered by Zag state machines and styled with Tailwind CSS.
+  url: https://erisui.dev
+  year: 2026
+  featured: true
+  image: ../assets/eris-ui.png
+
 - id: astro-stack
   description: CLI that scaffolds production-ready Astro projects in minutes.
   url: https://saikomantisu.github.io/astro-stack/
