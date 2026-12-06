@@ -7,7 +7,8 @@
 
 - id: astro-stack
   description: CLI that scaffolds production-ready Astro projects in minutes.
-  url: https://saikomantisu.github.io/astro-stack/
+  url: https://astrostack.ravinath.dev/
+  source: https://github.com/Saikomantisu/astro-stack
   year: 2026
   featured: true
   image: ../assets/astro-stack.png
@@ -24,7 +25,8 @@
 
 - id: omarchy-commandbar
   description: Spotlight-style command bar for Omarchy.
-  url: https://github.com/Saikomantisu/omarchy-commandbar
+  url: https://commandbar.ravinath.dev/
+  source: https://github.com/Saikomantisu/omarchy-commandbar
   year: 2026
   featured: true
   image: ../assets/omarchy-commandbar.png

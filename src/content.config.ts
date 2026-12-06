@@ -15,6 +15,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -23,6 +24,8 @@ const profile = defineCollection({
   loader: file("src/content/profile.yaml"),
   schema: z.object({
     name: z.string(),
+    alternateName: z.string(),
+    handle: z.string(),
     role: z.string(),
     company: z.object({
       name: z.string(),
@@ -47,6 +50,7 @@ const projects = defineCollection({
       position: z.number(),
       description: z.string(),
       url: z.url(),
+      source: z.url().optional(),
       year: z.number(),
       featured: z.boolean().default(false),
       image: image().optional(),

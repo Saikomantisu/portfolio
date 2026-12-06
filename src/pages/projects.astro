@@ -5,9 +5,15 @@ import Base from "../layouts/Base.astro";
 
 const { name, github } = await getProfile();
 const projects = await getProjects();
+const description =
+  "Projects by Ravinath Rajapakshe (ravdotdev): Astro Stack, Eris UI, a command bar for Omarchy, and other small tools built mostly at night.";
+
+function sourceLabel(url: string) {
+  return new URL(url).hostname === "github.com" ? "github" : "source";
+}
 ---
 
-<Base title={`Projects - ${name}`} description={`Projects by ${name}`}>
+<Base title={`Projects - ${name}`} description={description}>
   <main>
     <div data-reveal>
       <Path segments={[{ label: "projects", href: "/projects/" }]} />
@@ -20,7 +26,18 @@ const projects = await getProjects();
         {projects.map((p) => (
           <li>
             <span class="year">{p.year}</span>
-            <a href={p.url}>{p.name}</a>
+            <span class="name">
+              <a href={p.url}>{p.name}</a>
+              {p.source && (
+                <a
+                  class="source"
+                  href={p.source}
+                  aria-label={`${p.name} on ${sourceLabel(p.source)}`}
+                >
+                  {sourceLabel(p.source)}
+                </a>
+              )}
+            </span>
             <p class="desc">{p.description}</p>
           </li>
         ))}
@@ -78,8 +95,25 @@ const projects = await getProjects();
     text-wrap: pretty;
   }
 
+  .name {
+    min-width: 0;
+  }
+
   li a {
     overflow-wrap: anywhere;
+  }
+
+  .source {
+    margin-left: 0.75rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .source:hover,
+    .source:focus-visible {
+      color: var(--fg);
+    }
   }
 
   /* A 44px hit area for the project name without changing the layout. */

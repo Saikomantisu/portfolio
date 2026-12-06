@@ -22,3 +22,41 @@ export async function getLinks() {
     .sort((a, b) => a.data.position - b.data.position)
     .map(({ id, data }) => ({ label: id, ...data }));
 }
+
+export async function getSameAs() {
+  const [profile, links, projects] = await Promise.all([
+    getProfile(),
+    getLinks(),
+    getProjects(),
+  ]);
+
+  const profiles = links
+    .map((link) => link.url)
+    .filter((url) => url.startsWith("https://"));
+  const projectSites = projects
+    .map((project) => project.url)
+    .filter((url) => {
+      const host = new URL(url).hostname;
+      return host !== "github.com" && !host.endsWith(".github.io");
+    });
+
+  return dedupe([
+    `https://github.com/${profile.github}`,
+    `https://x.com/${profile.handle}`,
+    ...profiles,
+    profile.kofi,
+    ...projectSites,
+  ]);
+}
+
+function dedupe(urls: string[]) {
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const url of urls) {
+    const key = url.replace(/\/$/, "");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(url);
+  }
+  return unique;
+}
