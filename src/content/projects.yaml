@@ -4,6 +4,7 @@
   year: 2026
   featured: true
   image: ../assets/eris-ui.png
+  alt: Screenshot of the Eris UI homepage, with the heading, install command, and Button and Tabs previews.
 
 - id: astro-stack
   description: CLI that scaffolds production-ready Astro projects in minutes.

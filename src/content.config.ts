@@ -54,6 +54,7 @@ const projects = defineCollection({
       year: z.number(),
       featured: z.boolean().default(false),
       image: image().optional(),
+      alt: z.string().optional(),
     }),
 });
 
