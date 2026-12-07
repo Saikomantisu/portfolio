@@ -10,18 +10,8 @@ import { getPosts } from "../data/posts";
 import { getLinks, getProfile, getProjects } from "../data/profile";
 import Base from "../layouts/Base.astro";
 
-const {
-  name,
-  alternateName,
-  handle,
-  role,
-  company,
-  timeZone,
-  intro,
-  usually,
-  github,
-  kofi,
-} = await getProfile();
+const { name, handle, role, company, timeZone, intro, usually, github, kofi } =
+  await getProfile();
 const projects = await getProjects({ featured: true });
 const links = await getLinks();
 const posts = (await getPosts()).slice(0, 3);
@@ -51,13 +41,7 @@ const posts = (await getPosts()).slice(0, 3);
           densities={[1, 2]}
           alt=""
         />
-        <h1>
-          {name}
-          <span class="aka">
-            {alternateName}
-            {" · "}@{handle}
-          </span>
-        </h1>
+        <h1>{name}</h1>
         <p class="role">
           {role}{" · "}founder of{" "}
           <a
@@ -224,15 +208,6 @@ const posts = (await getPosts()).slice(0, 3);
 
   .profile-row h1 {
     margin-top: 0.5rem;
-  }
-
-  h1 .aka {
-    display: block;
-    margin-top: 0.2rem;
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-weight: 400;
-    line-height: 1.45;
   }
 
   .avatar {
