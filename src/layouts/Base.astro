@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import Analytics from "@vercel/analytics/astro";
+import { getProfile, getSameAs } from "../data/profile";
 import "../styles/fonts.css";
 
 const ease = "cubic-bezier(0.23, 1, 0.32, 1)";
@@ -25,16 +26,55 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  ogType?: "website" | "article";
+  published?: Date;
+  updated?: Date;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title,
   description = "Personal portfolio",
   noindex = false,
+  ogType = "website",
+  published,
+  updated,
+  jsonLd,
 } = Astro.props;
+const profile = await getProfile();
+const sameAs = await getSameAs();
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const origin = new URL("/", Astro.site).href;
+const personId = new URL("/#person", Astro.site).href;
+const websiteId = new URL("/#website", Astro.site).href;
 const ogImage = new URL("/portfolio-og.png", Astro.site).href;
-const twitterImage = new URL("/og.png", Astro.site).href;
+const imageAlt =
+  "Ravinath Rajapakshe, Developer & Designer. A cat avatar overlaps a field of orange poppies.";
+const jsonLdHtml = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: profile.name,
+      alternateName: [profile.alternateName, profile.handle],
+      url: origin,
+      jobTitle: profile.role,
+      sameAs,
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: origin,
+      name: profile.name,
+      alternateName: profile.handle,
+      description: profile.intro,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    ...(jsonLd ? [jsonLd] : []),
+  ],
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -61,20 +101,31 @@ const twitterImage = new URL("/og.png", Astro.site).href;
       crossorigin
     >
     <title>{title}</title>
-    <meta property="og:type" content="website">
+    <meta property="og:type" content={ogType}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
     {!noindex && <meta property="og:url" content={pageUrl}>}
     <meta property="og:image" content={ogImage}>
-    <meta
-      property="og:image:alt"
-      content="Ravinath Rajapakshe, Developer &amp; Designer. A cat avatar overlaps a field of orange poppies."
-    >
+    <meta property="og:image:alt" content={imageAlt}>
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content={twitterImage}>
-    <meta name="twitter:image:alt" content="Ravinath Rajapakshe">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:site" content={`@${profile.handle}`}>
+    <meta name="twitter:creator" content={`@${profile.handle}`}>
+    <meta name="twitter:image" content={ogImage}>
+    <meta name="twitter:image:alt" content={imageAlt}>
+    {ogType === "article" && published && (
+      <meta
+        property="article:published_time"
+        content={published.toISOString()}
+      />
+    )}
+    {ogType === "article" && updated && (
+      <meta property="article:modified_time" content={updated.toISOString()} />
+    )}
+    <script type="application/ld+json" set:html={jsonLdHtml} />
     <script is:inline>
       document.documentElement.classList.add("js");
       setTimeout(() => {

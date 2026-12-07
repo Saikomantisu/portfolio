@@ -10,14 +10,14 @@ import { getPosts } from "../data/posts";
 import { getLinks, getProfile, getProjects } from "../data/profile";
 import Base from "../layouts/Base.astro";
 
-const { name, role, company, timeZone, intro, usually, github, kofi } =
+const { name, handle, role, company, timeZone, intro, usually, github, kofi } =
   await getProfile();
 const projects = await getProjects({ featured: true });
 const links = await getLinks();
 const posts = (await getPosts()).slice(0, 3);
 ---
 
-<Base title={name} description={intro}>
+<Base title={`${name} (${handle})`} description={intro}>
   <main>
     <header data-reveal="self">
       <div class="hero">
@@ -72,8 +72,8 @@ const posts = (await getPosts()).slice(0, 3);
             <a href={p.url}>{p.name}</a>
             <p class="muted">{p.description}</p>
             {p.image && (
-              <figure class="thumb" aria-hidden="true">
-                <figcaption>
+              <figure class="thumb">
+                <figcaption aria-hidden="true">
                   <span class="dots">
                     <i />
                     <i />
@@ -83,7 +83,7 @@ const posts = (await getPosts()).slice(0, 3);
                 </figcaption>
                 <Image
                   src={p.image}
-                  alt=""
+                  alt={p.alt ?? ""}
                   widths={[480, 720, 1080, 1384]}
                   sizes="(max-width: 740px) calc(100vw - 3rem), 692px"
                   loading="lazy"

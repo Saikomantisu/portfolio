@@ -7,9 +7,11 @@ import Base from "../../layouts/Base.astro";
 
 const posts = await getPosts();
 const { name } = await getProfile();
+const description =
+  "Writing by Ravinath Rajapakshe (ravdotdev): notes on Astro, Omarchy, accessible components, and the small tools built mostly at night.";
 ---
 
-<Base title={`Writing - ${name}`} description={`Posts by ${name}`}>
+<Base title={`Writing - ${name}`} description={description}>
   <main>
     <div data-reveal>
       <Path segments={[{ label: "writing", href: "/blog/" }]} />
