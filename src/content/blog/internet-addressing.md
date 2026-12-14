@@ -1,6 +1,6 @@
 ---
 title: "Internet Addressing"
-description: A quick look at IP addresses, IPv4 and IPv6.
+description: "Introduction to internet addressing and IP addresses: what an IP address does, 32-bit IPv4 dotted decimal notation, and network and host identifiers."
 date: 2024-11-12
 ---
 

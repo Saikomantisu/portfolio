@@ -1,6 +1,6 @@
 ---
 title: "Creating a Python Discord Bot"
-description: Building a Discord bot with Python and discord.py.
+description: "Step-by-step tutorial for creating a Python Discord bot with discord.py: set up an app in the Discord Developer Portal, get a token, and code bot.py."
 date: 2024-04-02
 ---
 

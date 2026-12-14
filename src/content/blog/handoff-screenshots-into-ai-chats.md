@@ -1,6 +1,6 @@
 ---
 title: "I made a macOS app to get screenshots into AI chats faster"
-description: "Handoff keeps your screenshots on screen until you drag them into Claude Code, ChatGPT or any other chat."
+description: "Handoff is a macOS menu bar app that takes over Cmd + Shift + 4 and holds throwaway screenshots on a corner Shelf until you drag them into AI chats."
 date: 2026-12-02
 ---
 

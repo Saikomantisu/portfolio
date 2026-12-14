@@ -7,13 +7,56 @@ const { name, github } = await getProfile();
 const projects = await getProjects();
 const description =
   "Projects by Ravinath Rajapakshe (ravdotdev): Astro Stack, Eris UI, a command bar for Omarchy, and other small tools built mostly at night.";
+const origin = new URL("/", Astro.site).href;
+const projectsUrl = new URL("/projects/", Astro.site).href;
+const projectsGraph = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${projectsUrl}#webpage`,
+    url: projectsUrl,
+    name: `Projects - ${name}`,
+    description,
+    inLanguage: "en",
+    isPartOf: { "@id": new URL("/#website", Astro.site).href },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: project.name,
+          url: project.url,
+          description: project.description,
+        },
+      })),
+    },
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${projectsUrl}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: origin },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projects",
+        item: projectsUrl,
+      },
+    ],
+  },
+];
 
 function sourceLabel(url: string) {
   return new URL(url).hostname === "github.com" ? "github" : "source";
 }
 ---
 
-<Base title={`Projects - ${name}`} description={description}>
+<Base
+  title={`Projects - ${name}`}
+  description={description}
+  jsonLd={projectsGraph}
+>
   <main>
     <div data-reveal>
       <Path segments={[{ label: "projects", href: "/projects/" }]} />

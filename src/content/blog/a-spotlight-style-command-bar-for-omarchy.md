@@ -1,6 +1,6 @@
 ---
 title: "I made a Spotlight style command bar for Omarchy"
-description: "Open apps, switch windows, convert currencies and quit processes from one input box."
+description: "Spotlight-style launcher for Omarchy on Super + Period: launch apps, switch windows, convert currencies and units, pick emojis, and quit processes."
 date: 2026-11-05
 ---
 

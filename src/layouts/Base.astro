@@ -24,16 +24,18 @@ const crossfade = {
 
 interface Props {
   title: string;
+  ogTitle?: string;
   description?: string;
   noindex?: boolean;
   ogType?: "website" | "article";
   published?: Date;
   updated?: Date;
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
+  ogTitle,
   description = "Personal portfolio",
   noindex = false,
   ogType = "website",
@@ -41,6 +43,8 @@ const {
   updated,
   jsonLd,
 } = Astro.props;
+const socialTitle = ogTitle ?? title;
+const extraGraph = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const profile = await getProfile();
 const sameAs = await getSameAs();
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -72,7 +76,7 @@ const jsonLdHtml = JSON.stringify({
       inLanguage: "en",
       publisher: { "@id": personId },
     },
-    ...(jsonLd ? [jsonLd] : []),
+    ...extraGraph,
   ],
 }).replace(/</g, "\\u003c");
 ---
@@ -94,6 +98,12 @@ const jsonLdHtml = JSON.stringify({
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="sitemap" href="/sitemap-index.xml">
     <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={profile.name}
+      href="/rss.xml"
+    >
+    <link
       rel="preload"
       href="/fonts/JetBrainsMonoNF-Regular.woff2"
       as="font"
@@ -101,8 +111,10 @@ const jsonLdHtml = JSON.stringify({
       crossorigin
     >
     <title>{title}</title>
+    <meta property="og:site_name" content={profile.name}>
+    <meta property="og:locale" content="en_US">
     <meta property="og:type" content={ogType}>
-    <meta property="og:title" content={title}>
+    <meta property="og:title" content={socialTitle}>
     <meta property="og:description" content={description}>
     {!noindex && <meta property="og:url" content={pageUrl}>}
     <meta property="og:image" content={ogImage}>
@@ -110,12 +122,15 @@ const jsonLdHtml = JSON.stringify({
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content={title}>
+    <meta name="twitter:title" content={socialTitle}>
     <meta name="twitter:description" content={description}>
     <meta name="twitter:site" content={`@${profile.handle}`}>
     <meta name="twitter:creator" content={`@${profile.handle}`}>
     <meta name="twitter:image" content={ogImage}>
     <meta name="twitter:image:alt" content={imageAlt}>
+    {ogType === "article" && (
+      <meta property="article:author" content={origin} />
+    )}
     {ogType === "article" && published && (
       <meta
         property="article:published_time"

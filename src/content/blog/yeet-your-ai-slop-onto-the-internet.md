@@ -1,6 +1,6 @@
 ---
 title: "Yeet Your AI Slop Onto the Internet"
-description: A skill that puts your vibecoded site live on Netlify in seconds.
+description: "How yeet deploys static sites and SPAs to Netlify straight from an AI coding agent, with secret leak checks, automatic builds, and site cleanup."
 date: 2026-10-10
 ---
 

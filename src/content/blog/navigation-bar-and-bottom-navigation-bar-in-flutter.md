@@ -1,6 +1,6 @@
 ---
 title: "Navigation Bar & Bottom Navigation Bar in Flutter"
-description: When to use NavigationBar vs BottomNavigationBar in Flutter.
+description: "Compare Flutter BottomNavigationBar vs Material 3 NavigationBar, when to use each, and complete Dart Scaffold examples with tabs and selection state."
 date: 2024-04-15
 ---
 
