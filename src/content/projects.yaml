@@ -13,6 +13,7 @@
   year: 2026
   featured: true
   image: ../assets/astro-stack.png
+  alt: Screenshot of the Astro Stack homepage, with the heading, package manager install command, and Get started and GitHub buttons.
 
 - id: orbit-editor
   description: Local-first visual editor for Astro Content Collections.
@@ -31,6 +32,7 @@
   year: 2026
   featured: true
   image: ../assets/omarchy-commandbar.png
+  alt: Screenshot of the Command Bar homepage, with the heading, install button, and a desktop preview searching for PDF files.
 
 - id: omarchy-portside
   description: Lists listening ports and alerts you when a dev server starts or goes down.

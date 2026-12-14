@@ -15,9 +15,20 @@ const { name, handle, role, company, timeZone, intro, usually, github, kofi } =
 const projects = await getProjects({ featured: true });
 const links = await getLinks();
 const posts = (await getPosts()).slice(0, 3);
+const origin = new URL("/", Astro.site).href;
+const profilePage = {
+  "@type": "ProfilePage",
+  "@id": `${origin}#webpage`,
+  url: origin,
+  name: `${name} (${handle})`,
+  description: intro,
+  inLanguage: "en",
+  isPartOf: { "@id": new URL("/#website", Astro.site).href },
+  mainEntity: { "@id": new URL("/#person", Astro.site).href },
+};
 ---
 
-<Base title={`${name} (${handle})`} description={intro}>
+<Base title={`${name} (${handle})`} description={intro} jsonLd={profilePage}>
   <main>
     <header data-reveal="self">
       <div class="hero">

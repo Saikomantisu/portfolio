@@ -1,6 +1,6 @@
 ---
 title: "Building a Simple Node Server"
-description: Setting up a basic HTTP server with Node.js.
+description: "Step-by-step guide to building a simple Node.js HTTP server with Express, from checking Node and npm to writing server.js and running it on port 3000."
 date: 2024-04-01
 ---
 
